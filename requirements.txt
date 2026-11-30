@@ -1,0 +1,3 @@
+# El proyecto solo usa la librería estándar de Python (3.10 o superior).
+# Opcional, para correr las pruebas con pytest en lugar de unittest:
+# pytest
