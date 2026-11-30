@@ -14,16 +14,16 @@
 
 ### 0.1 Marcadores de las opciones elegidas
 
-El enunciado exige implementar **2 de las 3 opciones**. Hasta decidir, se usan estos marcadores:
+El enunciado exige implementar **2 de las 3 opciones**. El equipo eligió:
 
 | Marcador | Opción elegida |
 |---|---|
-| `[OPCIÓN A]` | Opción \_\_\_ (1, 2 o 3) |
-| `[OPCIÓN B]` | Opción \_\_\_ (1, 2 o 3) |
+| Opción A | **Opción 1: La cripta del nigromante** |
+| Opción B | **Opción 3: La guarida del dragón** |
 
 Pares válidos: **Opción 1 + Opción 2**, **Opción 1 + Opción 3** u **Opción 2 + Opción 3**.
 
-La Fase 2 contiene tarjetas para las tres opciones. Al elegir el par, se **archiva** la tarjeta de la opción descartada y se reemplazan los marcadores en todo el tablero.
+La Fase 2 contiene tarjetas para las tres opciones; la de la Opción 2 queda marcada como descartada y se archiva en Trello.
 
 > **Nota sobre la Opción 3:** el mapa de salas ya está transcrito en `informe/decisiones_de_reglas.md` (vecindades, tesoros y salas a 2 pasos).
 
@@ -124,7 +124,7 @@ Reglas de diseño del contrato:
 
 ### [FASE 0] Elegir el par de opciones del equipo
 
-**Descripción:** Decidir cuáles 2 de las 3 opciones se implementan y reemplazar los marcadores `[OPCIÓN A]` y `[OPCIÓN B]` en todo el tablero.
+**Descripción:** Decidir cuáles 2 de las 3 opciones se implementan y reemplazar los marcadores de opción en todo el tablero.
 
 **Subtareas (Checklist):**
 - [ ] Leer en equipo las secciones 4, 5 y 6 del enunciado.
@@ -143,7 +143,7 @@ Reglas de diseño del contrato:
 
 **Subtareas (Checklist):**
 - [ ] Crear el tablero de Trello con las columnas y etiquetas de la sección 0.
-- [ ] Asignar un responsable principal por módulo: Lógica `[OPCIÓN A]`, Lógica `[OPCIÓN B]`, Motor IA + Experimentos.
+- [ ] Asignar un responsable principal por módulo: Lógica Opción 1, Lógica Opción 3, Motor IA + Experimentos.
 - [ ] Asignar a cada tarjeta un revisor distinto del responsable.
 - [ ] Acordar una reunión corta de avance cada 2 días.
 
@@ -257,7 +257,7 @@ Reglas de diseño del contrato:
 
 ---
 
-### [FASE 2] Lógica de la Opción 2: Emboscada en el puente
+### [FASE 2] Lógica de la Opción 2: Emboscada en el puente (DESCARTADA — archivar)
 
 **Descripción:** Implementar `src/juego/opcion2_puente.py` cumpliendo el contrato. Puente de 3 filas × 5 columnas; la exploradora (persona) empieza en fila 2, columna 1 con 7 PV; el capitán goblin (PNJ) en fila 2, columna 2 con 4 PV. La columna 5 es la salida.
 
@@ -304,7 +304,7 @@ Reglas de diseño del contrato:
 
 ### [FASE 2] Pruebas de propiedades comunes de la lógica
 
-**Descripción:** Pruebas genéricas que se aplican igual a `[OPCIÓN A]` y `[OPCIÓN B]` para garantizar el 25 % de «Reglas del juego».
+**Descripción:** Pruebas genéricas que se aplican igual a Opción 1 y Opción 3 para garantizar el 25 % de «Reglas del juego».
 
 **Subtareas (Checklist):**
 - [ ] Para miles de estados alcanzables: las probabilidades de `resultados` suman exactamente 1.
@@ -383,7 +383,7 @@ Reglas de diseño del contrato:
 - [ ] `AgenteMinimaxPersona`: elige la acción de menor valor, desempate por orden de tabla.
 - [ ] Ambos usan el motor con caché para los experimentos.
 
-**Criterio de Aceptación:** Ambos agentes funcionan con `[OPCIÓN A]` y `[OPCIÓN B]` sin cambiar su código.
+**Criterio de Aceptación:** Ambos agentes funcionan con Opción 1 y Opción 3 sin cambiar su código.
 
 ---
 
@@ -425,7 +425,7 @@ Reglas de diseño del contrato:
 **Descripción:** Crear `src/consola/main.py` con un menú para escoger la opción del juego y la semilla de los dados.
 
 **Subtareas (Checklist):**
-- [ ] Menú para escoger `[OPCIÓN A]` o `[OPCIÓN B]`.
+- [ ] Menú para escoger Opción 1 o Opción 3.
 - [ ] Parámetro de semilla por línea de comandos (`--semilla 123`) y por menú.
 - [ ] Si no se da semilla, generar una y mostrarla para poder repetir la partida.
 - [ ] Opción de salir limpiamente.
@@ -496,7 +496,7 @@ Reglas de diseño del contrato:
 
 ### [FASE 6] Experimento 1: valor del estado inicial y de las primeras acciones
 
-**Descripción:** Para `[OPCIÓN A]` y `[OPCIÓN B]`, calcular el valor exacto del estado inicial y el valor de cada primera acción posible de la persona. Responder: ¿qué le conviene hacer a la persona? ¿Quién tiene ventaja?
+**Descripción:** Para Opción 1 y Opción 3, calcular el valor exacto del estado inicial y el valor de cada primera acción posible de la persona. Responder: ¿qué le conviene hacer a la persona? ¿Quién tiene ventaja?
 
 **Subtareas (Checklist):**
 - [ ] Script `exp1_valores_iniciales.py` que calcula `V(s0)` con búsqueda completa.
@@ -512,7 +512,7 @@ Reglas de diseño del contrato:
 
 ### [FASE 6] Experimento 2: minimax contra minimax (al menos 10 000 partidas)
 
-**Descripción:** Para `[OPCIÓN A]` y `[OPCIÓN B]`, jugar al menos 10 000 partidas de PNJ minimax contra persona minimax (que escoge la acción de menor valor) y comprobar que el promedio de los resultados se acerca a `V(s0)`.
+**Descripción:** Para Opción 1 y Opción 3, jugar al menos 10 000 partidas de PNJ minimax contra persona minimax (que escoge la acción de menor valor) y comprobar que el promedio de los resultados se acerca a `V(s0)`.
 
 **Subtareas (Checklist):**
 - [ ] Script `exp2_minimax_vs_minimax.py` con parámetro de número de partidas (mínimo 10 000) y semilla.
@@ -528,7 +528,7 @@ Reglas de diseño del contrato:
 
 ### [FASE 6] Experimento 3: torneo de agentes (1 000 partidas por combinación)
 
-**Descripción:** Para `[OPCIÓN A]` y `[OPCIÓN B]`, enfrentar tres PNJ (minimax, voraz, al azar) contra dos personas simuladas (al azar y voraz). Son 6 combinaciones por opción, 1 000 partidas cada una (12 combinaciones y 12 000 partidas en total).
+**Descripción:** Para Opción 1 y Opción 3, enfrentar tres PNJ (minimax, voraz, al azar) contra dos personas simuladas (al azar y voraz). Son 6 combinaciones por opción, 1 000 partidas cada una (12 combinaciones y 12 000 partidas en total).
 
 **Subtareas (Checklist):**
 - [ ] Script `exp3_torneo_agentes.py` que recorre las 6 combinaciones por opción.
@@ -565,7 +565,7 @@ Reglas de diseño del contrato:
 
 **Subtareas (Checklist):**
 - [ ] Portada: universidad, curso, integrantes, grupo 51, fecha.
-- [ ] Opciones elegidas (`[OPCIÓN A]` y `[OPCIÓN B]`) y motivo de la elección.
+- [ ] Opciones elegidas (Opción 1 y Opción 3) y motivo de la elección.
 - [ ] Decisiones de interpretación de reglas (desde la Fase 0).
 - [ ] Arquitectura del código: los cuatro módulos y cómo se comunican.
 - [ ] Explicación del algoritmo Expectiminimax con la fórmula del enunciado, y por qué no hay poda, corte ni evaluación.

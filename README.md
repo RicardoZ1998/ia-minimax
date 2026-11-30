@@ -2,7 +2,8 @@
 
 Proyecto de Introducción a la Inteligencia Artificial — Universidad del Valle — Grupo 51.
 
-Opciones implementadas: `[OPCIÓN A]` y `[OPCIÓN B]` (por definir).
+Opciones implementadas: **Opción 1 (La cripta del nigromante)** y **Opción 3 (La guarida del dragón)**.
+Las interpretaciones de reglas están en `informe/decisiones_de_reglas.md`.
 
 ## Requisitos
 
