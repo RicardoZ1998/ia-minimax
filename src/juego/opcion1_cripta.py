@@ -50,6 +50,14 @@ class EstadoCripta:
     drenar_usado: bool = False
 
 
+def ventaja_del_paladin(estado: EstadoCripta) -> int:
+    """PV del paladín menos PV del nigromante; un escudo activo cuenta como 3 PV."""
+    return (
+        estado.pv_paladin + REDUCCION_ESCUDO * estado.escudo_paladin
+        - estado.pv_nigromante - REDUCCION_ESCUDO * estado.escudo_nigromante
+    )
+
+
 def recibir_dano(pv: int, escudo: bool, dano: int) -> tuple[int, bool]:
     """PV y escudo que quedan tras recibir ``dano``.
 
@@ -155,6 +163,11 @@ class Cripta(Juego[EstadoCripta, str]):
         if estado.pv_nigromante < estado.pv_paladin:
             return GANA_PERSONA
         return EMPATE
+
+    def efecto_inmediato(self, antes: EstadoCripta, despues: EstadoCripta) -> int:
+        """Cuánto mejora la diferencia de PV (con escudos) a favor de quien jugó."""
+        cambio = ventaja_del_paladin(despues) - ventaja_del_paladin(antes)
+        return cambio if self.jugador_actual(antes) == PERSONA else -cambio
 
     def describir(self, estado: EstadoCripta) -> str:
         turno = min(estado.turno, TURNOS_MAXIMOS)

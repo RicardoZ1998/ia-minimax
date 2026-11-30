@@ -18,7 +18,8 @@ CAPAS_PERMITIDAS = {
 }
 
 MUESTREO_PROHIBIDO_EN_IA = {"aplicar", "elegir", "tirar"}
-ARCHIVOS_IA_CON_AZAR = {"agentes.py"}
+EVALUACION_SOLO_EN_AGENTES = {"efecto_inmediato"}
+ARCHIVOS_DE_AGENTES = {"agentes.py"}
 
 
 def nombre_modulo(ruta: Path, raiz: Path) -> str:
@@ -81,7 +82,7 @@ def revisar_archivo(ruta: Path, raiz: Path) -> list[str]:
             if raiz_modulo not in sys.stdlib_module_names:
                 errores.append(f"{relativa}: librería externa no permitida «{nombre}»")
             elif capa == "ia" and raiz_modulo in {"random", "secrets"} \
-                    and ruta.name not in ARCHIVOS_IA_CON_AZAR:
+                    and ruta.name not in ARCHIVOS_DE_AGENTES:
                 errores.append(f"{relativa}: la IA no puede muestrear con «{nombre}»")
             continue
         if not partes:
@@ -94,8 +95,12 @@ def revisar_archivo(ruta: Path, raiz: Path) -> list[str]:
 
     if capa == "ia":
         for nodo in ast.walk(ast.parse(ruta.read_text(encoding="utf-8"))):
-            if isinstance(nodo, ast.Attribute) and nodo.attr in MUESTREO_PROHIBIDO_EN_IA:
+            if not isinstance(nodo, ast.Attribute):
+                continue
+            if nodo.attr in MUESTREO_PROHIBIDO_EN_IA:
                 errores.append(f"{relativa}: la IA no puede llamar «.{nodo.attr}» (tira dados)")
+            if nodo.attr in EVALUACION_SOLO_EN_AGENTES and ruta.name not in ARCHIVOS_DE_AGENTES:
+                errores.append(f"{relativa}: el motor no puede usar «.{nodo.attr}» (evaluación)")
     return errores
 
 
@@ -146,6 +151,12 @@ class PruebasDelVerificador(unittest.TestCase):
         self.assertTrue(self.revisar("src/ia/expectiminimax.py", "import random\n"))
         self.assertTrue(self.revisar("src/ia/expectiminimax.py",
                                      "def f(j, s, a, d):\n    return j.aplicar(s, a, d)\n"))
+
+    def test_motor_no_puede_usar_funcion_de_evaluacion(self):
+        self.assertTrue(self.revisar("src/ia/expectiminimax.py",
+                                     "def f(j, a, b):\n    return j.efecto_inmediato(a, b)\n"))
+        self.assertEqual(self.revisar("src/ia/agentes.py",
+                                      "def f(j, a, b):\n    return j.efecto_inmediato(a, b)\n"), [])
 
     def test_consola_no_puede_importar_experimentos(self):
         self.assertTrue(self.revisar("src/consola/main.py", "from ..experimentos import exp2\n"))

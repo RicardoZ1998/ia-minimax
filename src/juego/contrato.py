@@ -132,6 +132,14 @@ class Juego(ABC, Generic[E, A]):
     def describir_accion(self, accion: A) -> str:
         return str(accion)
 
+    def efecto_inmediato(self, antes: E, despues: E) -> Fraction | int:
+        """Puntuación del efecto inmediato de una jugada para quien la hizo.
+
+        Solo la usa el agente voraz. El motor Expectiminimax nunca la llama: no
+        usa función de evaluación.
+        """
+        raise NotImplementedError(f"{type(self).__name__} no define efecto_inmediato.")
+
     def ramas(self, estado: E, accion: A) -> list[Resultado[E]]:
         """Ramas del nodo de azar que usa la IA: agrupadas y validadas."""
         grupos = agrupar(self.resultados(estado, accion))

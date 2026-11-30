@@ -48,8 +48,8 @@ LANZAR_RED = "Lanzar red"
 ESPERAR = "Esperar"
 
 
-def salas_a_distancia(mapa: dict[int, tuple[int, ...]], origen: int, distancia: int) -> tuple[int, ...]:
-    """Salas cuyo camino más corto desde ``origen`` mide exactamente ``distancia``."""
+def distancias_desde(mapa: dict[int, tuple[int, ...]], origen: int) -> dict[int, int]:
+    """Largo del camino más corto desde ``origen`` hasta cada sala."""
     distancias = {origen: 0}
     pendientes = deque([origen])
     while pendientes:
@@ -58,9 +58,15 @@ def salas_a_distancia(mapa: dict[int, tuple[int, ...]], origen: int, distancia: 
             if vecina not in distancias:
                 distancias[vecina] = distancias[sala] + 1
                 pendientes.append(vecina)
-    return tuple(sorted(sala for sala, d in distancias.items() if d == distancia))
+    return distancias
 
 
+def salas_a_distancia(mapa: dict[int, tuple[int, ...]], origen: int, distancia: int) -> tuple[int, ...]:
+    """Salas cuyo camino más corto desde ``origen`` mide exactamente ``distancia``."""
+    return tuple(sorted(s for s, d in distancias_desde(mapa, origen).items() if d == distancia))
+
+
+DISTANCIAS: dict[int, dict[int, int]] = {sala: distancias_desde(MAPA, sala) for sala in MAPA}
 A_DOS_PASOS: dict[int, tuple[int, ...]] = {sala: salas_a_distancia(MAPA, sala, 2) for sala in MAPA}
 
 
@@ -180,6 +186,13 @@ class Guarida(Juego[EstadoGuarida, AccionGuarida]):
         if estado.capturado or estado.ruido >= RUIDO_DRAGON:
             return GANA_PNJ
         return GANA_PERSONA if estado.puntos_tesoro >= TESORO_PARA_GANAR else GANA_PNJ
+
+    def efecto_inmediato(self, antes: EstadoGuarida, despues: EstadoGuarida) -> int:
+        """Pícaro: tesoro ganado menos ruido hecho. Guardián: cuánto se acercó al pícaro."""
+        if self.jugador_actual(antes) == PERSONA:
+            return (despues.puntos_tesoro - antes.puntos_tesoro) - (despues.ruido - antes.ruido)
+        return (DISTANCIAS[antes.sala_guardian][antes.sala_picaro]
+                - DISTANCIAS[despues.sala_guardian][despues.sala_picaro])
 
     def describir(self, estado: EstadoGuarida) -> str:
         turno = min(estado.turno, TURNOS_MAXIMOS)

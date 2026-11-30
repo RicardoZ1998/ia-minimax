@@ -57,3 +57,18 @@ Se toma la distancia más corta en el mapa (por confirmar):
 | Atrapar o Lanzar red fallidos | No cambian nada (el pícaro sigue visible o escondido como estaba). | Por confirmar |
 | Llegar a 3 puntos de tesoro antes del turno 6 | No gana de inmediato; debe llegar al final sin ser capturado ni despertar al dragón. | Según enunciado |
 | Orden de acciones (desempate) | Pícaro: Caminar, Correr, Esconderse. Guardián: Patrullar, Atrapar, Lanzar red, Esperar. Dentro de una acción con destino, por número de sala. | Según tablas |
+
+## Agente voraz (experimento 3)
+
+El voraz «solo mira el efecto inmediato de su acción». Para cada acción calcula el valor esperado exacto sobre las ramas del dado (sin simular) y escoge el mayor; ante empate, la primera de la tabla. No mira la respuesta del rival.
+
+- Si una rama termina la partida, vale +1000 si gana quien jugó, −1000 si pierde y 0 si empata.
+- Si no, vale el efecto inmediato definido en cada opción (`efecto_inmediato`):
+
+| Opción | Quién | Efecto inmediato |
+|---|---|---|
+| 1 | Ambos | Cuánto mejora la diferencia de PV a su favor; un escudo activo cuenta como 3 PV. Drenar vida suma el daño y la curación. |
+| 3 | Pícaro | Puntos de tesoro ganados menos ruido hecho. |
+| 3 | Guardián | Cuánto se acerca al pícaro (salas de distancia que se reducen). |
+
+El motor Expectiminimax no usa esta puntuación; una prueba de arquitectura lo verifica.
