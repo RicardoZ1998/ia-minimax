@@ -23,6 +23,26 @@ resultados/      Salidas de los experimentos y registros de partidas
 informe/         Informe escrito y decisiones de reglas
 ```
 
+## Jugar
+
+Desde la raíz del proyecto:
+
+```
+python -m src.consola.main
+```
+
+Parámetros opcionales:
+
+| Parámetro | Efecto |
+|---|---|
+| `--opcion 1` o `--opcion 3` | Salta el menú y juega esa opción. |
+| `--semilla N` | Fija la semilla de los dados. Con la misma semilla y las mismas jugadas se repite la partida exacta. Si no se da, se genera una y se muestra en pantalla. |
+| `--cache` | Usa caché de estados en el PNJ: es más rápido, pero los nodos recorridos que se muestran son menos porque no se recalculan estados repetidos. Sin este parámetro se recorre el árbol completo. |
+
+Ejemplo: `python -m src.consola.main --opcion 1 --semilla 2026`
+
+En cada turno se muestra el estado, la acción elegida y el resultado del dado. En los turnos del PNJ se muestra además el valor exacto de cada acción, la acción elegida, los nodos recorridos (por tipo) y el tiempo. Cada partida se guarda en `resultados/partidas/` como JSON.
+
 ## Pruebas
 
 Desde la raíz del proyecto:

@@ -92,6 +92,8 @@ class Juego(ABC, Generic[E, A]):
     """
 
     nombre: str = ""
+    nombre_persona: str = "Persona"
+    nombre_pnj: str = "PNJ"
 
     @abstractmethod
     def estado_inicial(self) -> E:
@@ -131,6 +133,18 @@ class Juego(ABC, Generic[E, A]):
 
     def describir_accion(self, accion: A) -> str:
         return str(accion)
+
+    def nombre_de(self, jugador: str) -> str:
+        return self.nombre_pnj if jugador == PNJ else self.nombre_persona
+
+    def describir_final(self, estado: E) -> str:
+        """Quién ganó y por qué. Cada opción puede dar un motivo más preciso."""
+        utilidad = self.utilidad(estado)
+        if utilidad == GANA_PNJ:
+            return f"Gana {self.nombre_pnj}."
+        if utilidad == GANA_PERSONA:
+            return f"Gana {self.nombre_persona}."
+        return "Empate."
 
     def efecto_inmediato(self, antes: E, despues: E) -> Fraction | int:
         """Puntuación del efecto inmediato de una jugada para quien la hizo.

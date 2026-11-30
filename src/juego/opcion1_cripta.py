@@ -71,6 +71,8 @@ def recibir_dano(pv: int, escudo: bool, dano: int) -> tuple[int, bool]:
 
 class Cripta(Juego[EstadoCripta, str]):
     nombre = "La cripta del nigromante"
+    nombre_persona = "Paladín"
+    nombre_pnj = "Nigromante"
 
     def estado_inicial(self) -> EstadoCripta:
         return EstadoCripta(turno=1, pv_paladin=PV_PALADIN, pv_nigromante=PV_NIGROMANTE)
@@ -163,6 +165,19 @@ class Cripta(Juego[EstadoCripta, str]):
         if estado.pv_nigromante < estado.pv_paladin:
             return GANA_PERSONA
         return EMPATE
+
+    def describir_final(self, estado: EstadoCripta) -> str:
+        if estado.pv_paladin <= 0:
+            return "Gana el nigromante: el paladín llegó a 0 PV."
+        if estado.pv_nigromante <= 0:
+            return "Gana el paladín: el nigromante llegó a 0 PV."
+        marcador = f"{estado.pv_paladin} PV contra {estado.pv_nigromante} PV"
+        utilidad = self.utilidad(estado)
+        if utilidad == GANA_PNJ:
+            return f"Gana el nigromante por tener más PV al final ({marcador})."
+        if utilidad == GANA_PERSONA:
+            return f"Gana el paladín por tener más PV al final ({marcador})."
+        return f"Empate: ambos terminan con {estado.pv_paladin} PV."
 
     def efecto_inmediato(self, antes: EstadoCripta, despues: EstadoCripta) -> int:
         """Cuánto mejora la diferencia de PV (con escudos) a favor de quien jugó."""

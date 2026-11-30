@@ -106,6 +106,8 @@ def llegar(estado: EstadoGuarida, sala: int) -> EstadoGuarida:
 
 class Guarida(Juego[EstadoGuarida, AccionGuarida]):
     nombre = "La guarida del dragón"
+    nombre_persona = "Pícaro"
+    nombre_pnj = "Guardián"
 
     def estado_inicial(self) -> EstadoGuarida:
         return EstadoGuarida(turno=1, sala_picaro=SALA_INICIAL_PICARO,
@@ -186,6 +188,17 @@ class Guarida(Juego[EstadoGuarida, AccionGuarida]):
         if estado.capturado or estado.ruido >= RUIDO_DRAGON:
             return GANA_PNJ
         return GANA_PERSONA if estado.puntos_tesoro >= TESORO_PARA_GANAR else GANA_PNJ
+
+    def describir_final(self, estado: EstadoGuarida) -> str:
+        if estado.capturado:
+            return "Gana el guardián: capturó al pícaro."
+        if estado.ruido >= RUIDO_DRAGON:
+            return f"Gana el guardián: el ruido llegó a {RUIDO_DRAGON} y despertó al dragón."
+        puntos = estado.puntos_tesoro
+        if puntos >= TESORO_PARA_GANAR:
+            return f"Gana el pícaro: escapó con {puntos} puntos de tesoro."
+        return (f"Gana el guardián: el pícaro solo juntó {puntos} puntos de tesoro"
+                f" (necesitaba {TESORO_PARA_GANAR}).")
 
     def efecto_inmediato(self, antes: EstadoGuarida, despues: EstadoGuarida) -> int:
         """Pícaro: tesoro ganado menos ruido hecho. Guardián: cuánto se acercó al pícaro."""
