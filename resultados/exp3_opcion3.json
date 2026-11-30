@@ -1,0 +1,108 @@
+{
+  "metadatos": {
+    "fecha": "2026-11-30T17:59:17",
+    "version_codigo": "08cdb36+cambios",
+    "python": "3.14.6",
+    "parametros": {
+      "opcion": "3",
+      "partidas": 1000,
+      "semilla": 2026
+    }
+  },
+  "opcion": "3",
+  "juego": "La guarida del dragón",
+  "semilla": 2026,
+  "partidas_por_combinacion": 1000,
+  "combinaciones": [
+    {
+      "pnj": "Minimax",
+      "persona": "Azar",
+      "resumen": {
+        "partidas": 1000,
+        "gana_pnj": 875,
+        "empates": 0,
+        "gana_persona": 125,
+        "promedio": 0.75,
+        "desviacion": 0.6617687949260965,
+        "error_estandar": 0.020926966763913445,
+        "ic95_inferior": 0.7089831451427296,
+        "ic95_superior": 0.7910168548572704
+      }
+    },
+    {
+      "pnj": "Minimax",
+      "persona": "Voraz",
+      "resumen": {
+        "partidas": 1000,
+        "gana_pnj": 830,
+        "empates": 0,
+        "gana_persona": 170,
+        "promedio": 0.66,
+        "desviacion": 0.7516415135987135,
+        "error_estandar": 0.023768991669083587,
+        "ic95_inferior": 0.6134127763285961,
+        "ic95_superior": 0.7065872236714039
+      }
+    },
+    {
+      "pnj": "Voraz",
+      "persona": "Azar",
+      "resumen": {
+        "partidas": 1000,
+        "gana_pnj": 808,
+        "empates": 0,
+        "gana_persona": 192,
+        "promedio": 0.616,
+        "desviacion": 0.7881403207330311,
+        "error_estandar": 0.024923185293320056,
+        "ic95_inferior": 0.5671505568250926,
+        "ic95_superior": 0.6648494431749074
+      }
+    },
+    {
+      "pnj": "Voraz",
+      "persona": "Voraz",
+      "resumen": {
+        "partidas": 1000,
+        "gana_pnj": 19,
+        "empates": 0,
+        "gana_persona": 981,
+        "promedio": -0.962,
+        "desviacion": 0.27318607327356687,
+        "error_estandar": 0.008638902165821225,
+        "ic95_inferior": -0.9789322482450096,
+        "ic95_superior": -0.9450677517549904
+      }
+    },
+    {
+      "pnj": "Azar",
+      "persona": "Azar",
+      "resumen": {
+        "partidas": 1000,
+        "gana_pnj": 684,
+        "empates": 0,
+        "gana_persona": 316,
+        "promedio": 0.368,
+        "desviacion": 0.9302910520054686,
+        "error_estandar": 0.029418386112114333,
+        "ic95_inferior": 0.3103399632202559,
+        "ic95_superior": 0.42566003677974407
+      }
+    },
+    {
+      "pnj": "Azar",
+      "persona": "Voraz",
+      "resumen": {
+        "partidas": 1000,
+        "gana_pnj": 155,
+        "empates": 0,
+        "gana_persona": 845,
+        "promedio": -0.69,
+        "desviacion": 0.724171543506388,
+        "error_estandar": 0.022900314941599043,
+        "ic95_inferior": -0.7348846172855341,
+        "ic95_superior": -0.6451153827144658
+      }
+    }
+  ]
+}

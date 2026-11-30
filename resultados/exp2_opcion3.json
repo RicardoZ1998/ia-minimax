@@ -1,0 +1,433 @@
+{
+  "metadatos": {
+    "fecha": "2026-11-30T17:59:01",
+    "version_codigo": "08cdb36+cambios",
+    "python": "3.14.6",
+    "parametros": {
+      "opcion": "3",
+      "partidas": 10000,
+      "semilla": 2026
+    }
+  },
+  "opcion": "3",
+  "juego": "La guarida del dragón",
+  "semilla": 2026,
+  "valor_inicial": "1/18",
+  "valor_inicial_decimal": 0.05555555555555555,
+  "resumen": {
+    "partidas": 10000,
+    "gana_pnj": 5233,
+    "empates": 0,
+    "gana_persona": 4767,
+    "promedio": 0.0466,
+    "desviacion": 0.9989635793277362,
+    "error_estandar": 0.009989635793277362,
+    "ic95_inferior": 0.027020313845176374,
+    "ic95_superior": 0.06617968615482363
+  },
+  "diferencia": -0.00895555555555555,
+  "diferencia_en_errores_estandar": -0.8964846908214904,
+  "valor_dentro_del_ic95": true,
+  "convergencia": [
+    {
+      "partidas": 100,
+      "promedio": 0.16
+    },
+    {
+      "partidas": 200,
+      "promedio": 0.15
+    },
+    {
+      "partidas": 300,
+      "promedio": 0.1
+    },
+    {
+      "partidas": 400,
+      "promedio": 0.05
+    },
+    {
+      "partidas": 500,
+      "promedio": 0.044
+    },
+    {
+      "partidas": 600,
+      "promedio": 0.04
+    },
+    {
+      "partidas": 700,
+      "promedio": 0.045714285714285714
+    },
+    {
+      "partidas": 800,
+      "promedio": 0.03
+    },
+    {
+      "partidas": 900,
+      "promedio": 0.008888888888888889
+    },
+    {
+      "partidas": 1000,
+      "promedio": 0.014
+    },
+    {
+      "partidas": 1100,
+      "promedio": 0.023636363636363636
+    },
+    {
+      "partidas": 1200,
+      "promedio": 0.016666666666666666
+    },
+    {
+      "partidas": 1300,
+      "promedio": 0.02
+    },
+    {
+      "partidas": 1400,
+      "promedio": 0.022857142857142857
+    },
+    {
+      "partidas": 1500,
+      "promedio": 0.025333333333333333
+    },
+    {
+      "partidas": 1600,
+      "promedio": 0.025
+    },
+    {
+      "partidas": 1700,
+      "promedio": 0.029411764705882353
+    },
+    {
+      "partidas": 1800,
+      "promedio": 0.03
+    },
+    {
+      "partidas": 1900,
+      "promedio": 0.02631578947368421
+    },
+    {
+      "partidas": 2000,
+      "promedio": 0.03
+    },
+    {
+      "partidas": 2100,
+      "promedio": 0.025714285714285714
+    },
+    {
+      "partidas": 2200,
+      "promedio": 0.03727272727272727
+    },
+    {
+      "partidas": 2300,
+      "promedio": 0.03217391304347826
+    },
+    {
+      "partidas": 2400,
+      "promedio": 0.034166666666666665
+    },
+    {
+      "partidas": 2500,
+      "promedio": 0.0424
+    },
+    {
+      "partidas": 2600,
+      "promedio": 0.038461538461538464
+    },
+    {
+      "partidas": 2700,
+      "promedio": 0.03925925925925926
+    },
+    {
+      "partidas": 2800,
+      "promedio": 0.035
+    },
+    {
+      "partidas": 2900,
+      "promedio": 0.029655172413793104
+    },
+    {
+      "partidas": 3000,
+      "promedio": 0.035333333333333335
+    },
+    {
+      "partidas": 3100,
+      "promedio": 0.034193548387096775
+    },
+    {
+      "partidas": 3200,
+      "promedio": 0.034375
+    },
+    {
+      "partidas": 3300,
+      "promedio": 0.03272727272727273
+    },
+    {
+      "partidas": 3400,
+      "promedio": 0.03294117647058824
+    },
+    {
+      "partidas": 3500,
+      "promedio": 0.02857142857142857
+    },
+    {
+      "partidas": 3600,
+      "promedio": 0.03166666666666667
+    },
+    {
+      "partidas": 3700,
+      "promedio": 0.026486486486486487
+    },
+    {
+      "partidas": 3800,
+      "promedio": 0.02631578947368421
+    },
+    {
+      "partidas": 3900,
+      "promedio": 0.02564102564102564
+    },
+    {
+      "partidas": 4000,
+      "promedio": 0.0295
+    },
+    {
+      "partidas": 4100,
+      "promedio": 0.02829268292682927
+    },
+    {
+      "partidas": 4200,
+      "promedio": 0.027142857142857142
+    },
+    {
+      "partidas": 4300,
+      "promedio": 0.026976744186046512
+    },
+    {
+      "partidas": 4400,
+      "promedio": 0.031818181818181815
+    },
+    {
+      "partidas": 4500,
+      "promedio": 0.03155555555555556
+    },
+    {
+      "partidas": 4600,
+      "promedio": 0.035217391304347825
+    },
+    {
+      "partidas": 4700,
+      "promedio": 0.03404255319148936
+    },
+    {
+      "partidas": 4800,
+      "promedio": 0.03333333333333333
+    },
+    {
+      "partidas": 4900,
+      "promedio": 0.03224489795918367
+    },
+    {
+      "partidas": 5000,
+      "promedio": 0.036
+    },
+    {
+      "partidas": 5100,
+      "promedio": 0.0396078431372549
+    },
+    {
+      "partidas": 5200,
+      "promedio": 0.04230769230769231
+    },
+    {
+      "partidas": 5300,
+      "promedio": 0.04452830188679245
+    },
+    {
+      "partidas": 5400,
+      "promedio": 0.04148148148148148
+    },
+    {
+      "partidas": 5500,
+      "promedio": 0.039636363636363636
+    },
+    {
+      "partidas": 5600,
+      "promedio": 0.04
+    },
+    {
+      "partidas": 5700,
+      "promedio": 0.03894736842105263
+    },
+    {
+      "partidas": 5800,
+      "promedio": 0.04
+    },
+    {
+      "partidas": 5900,
+      "promedio": 0.04033898305084746
+    },
+    {
+      "partidas": 6000,
+      "promedio": 0.041666666666666664
+    },
+    {
+      "partidas": 6100,
+      "promedio": 0.04360655737704918
+    },
+    {
+      "partidas": 6200,
+      "promedio": 0.04548387096774194
+    },
+    {
+      "partidas": 6300,
+      "promedio": 0.04349206349206349
+    },
+    {
+      "partidas": 6400,
+      "promedio": 0.0440625
+    },
+    {
+      "partidas": 6500,
+      "promedio": 0.041846153846153845
+    },
+    {
+      "partidas": 6600,
+      "promedio": 0.042727272727272725
+    },
+    {
+      "partidas": 6700,
+      "promedio": 0.039104477611940296
+    },
+    {
+      "partidas": 6800,
+      "promedio": 0.039705882352941174
+    },
+    {
+      "partidas": 6900,
+      "promedio": 0.04
+    },
+    {
+      "partidas": 7000,
+      "promedio": 0.03942857142857143
+    },
+    {
+      "partidas": 7100,
+      "promedio": 0.04
+    },
+    {
+      "partidas": 7200,
+      "promedio": 0.04055555555555555
+    },
+    {
+      "partidas": 7300,
+      "promedio": 0.03917808219178082
+    },
+    {
+      "partidas": 7400,
+      "promedio": 0.04
+    },
+    {
+      "partidas": 7500,
+      "promedio": 0.037866666666666667
+    },
+    {
+      "partidas": 7600,
+      "promedio": 0.03710526315789474
+    },
+    {
+      "partidas": 7700,
+      "promedio": 0.037142857142857144
+    },
+    {
+      "partidas": 7800,
+      "promedio": 0.03743589743589744
+    },
+    {
+      "partidas": 7900,
+      "promedio": 0.03848101265822785
+    },
+    {
+      "partidas": 8000,
+      "promedio": 0.03675
+    },
+    {
+      "partidas": 8100,
+      "promedio": 0.03679012345679012
+    },
+    {
+      "partidas": 8200,
+      "promedio": 0.03585365853658536
+    },
+    {
+      "partidas": 8300,
+      "promedio": 0.03469879518072289
+    },
+    {
+      "partidas": 8400,
+      "promedio": 0.03380952380952381
+    },
+    {
+      "partidas": 8500,
+      "promedio": 0.03364705882352941
+    },
+    {
+      "partidas": 8600,
+      "promedio": 0.03209302325581395
+    },
+    {
+      "partidas": 8700,
+      "promedio": 0.03287356321839081
+    },
+    {
+      "partidas": 8800,
+      "promedio": 0.03409090909090909
+    },
+    {
+      "partidas": 8900,
+      "promedio": 0.035280898876404496
+    },
+    {
+      "partidas": 9000,
+      "promedio": 0.03822222222222222
+    },
+    {
+      "partidas": 9100,
+      "promedio": 0.04
+    },
+    {
+      "partidas": 9200,
+      "promedio": 0.0408695652173913
+    },
+    {
+      "partidas": 9300,
+      "promedio": 0.04172043010752688
+    },
+    {
+      "partidas": 9400,
+      "promedio": 0.042340425531914895
+    },
+    {
+      "partidas": 9500,
+      "promedio": 0.042105263157894736
+    },
+    {
+      "partidas": 9600,
+      "promedio": 0.043958333333333335
+    },
+    {
+      "partidas": 9700,
+      "promedio": 0.0445360824742268
+    },
+    {
+      "partidas": 9800,
+      "promedio": 0.04510204081632653
+    },
+    {
+      "partidas": 9900,
+      "promedio": 0.04606060606060606
+    },
+    {
+      "partidas": 10000,
+      "promedio": 0.0466
+    }
+  ]
+}

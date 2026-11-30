@@ -43,6 +43,26 @@ Ejemplo: `python -m src.consola.main --opcion 1 --semilla 2026`
 
 En cada turno se muestra el estado, la acción elegida y el resultado del dado. En los turnos del PNJ se muestra además el valor exacto de cada acción, la acción elegida, los nodos recorridos (por tipo) y el tiempo. Cada partida se guarda en `resultados/partidas/` como JSON.
 
+## Experimentos
+
+Correr los tres experimentos para ambas opciones (unos 70 segundos):
+
+```
+python -m src.experimentos.correr_todos
+```
+
+O cada uno por separado (todos aceptan `--opcion 1` o `--opcion 3`; sin ese parámetro corren ambas):
+
+| Experimento | Comando | Parámetros |
+|---|---|---|
+| 1. Valor del estado inicial y de cada primera acción de la persona | `python -m src.experimentos.exp1_valores_iniciales` | `--cache` (mismos valores, menos nodos) |
+| 2. Minimax contra minimax | `python -m src.experimentos.exp2_minimax_vs_minimax` | `--partidas 10000`, `--semilla 2026` |
+| 3. PNJ minimax, voraz y azar contra persona azar y voraz | `python -m src.experimentos.exp3_torneo_agentes` | `--partidas 1000`, `--semilla 2026` |
+
+Cada experimento guarda en `resultados/` un `.json` con todos los datos y un `.md` con las tablas listas para el informe, ambos con la fecha, la semilla y el commit del código. El experimento 2 guarda además `exp2_opcionN_convergencia.csv` (promedio acumulado cada 100 partidas) para graficar.
+
+Con la misma semilla y la misma versión del código se obtienen exactamente los mismos números.
+
 ## Pruebas
 
 Desde la raíz del proyecto:
