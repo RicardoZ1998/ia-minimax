@@ -21,6 +21,7 @@ src/
 tests/           Pruebas automáticas
 resultados/      Salidas de los experimentos y registros de partidas
 informe/         Informe escrito y decisiones de reglas
+herramientas/    Utilidades fuera del juego (exportar el informe a PDF)
 ```
 
 ## Jugar
@@ -62,6 +63,23 @@ O cada uno por separado (todos aceptan `--opcion 1` o `--opcion 3`; sin ese par�
 Cada experimento guarda en `resultados/` un `.json` con todos los datos y un `.md` con las tablas listas para el informe, ambos con la fecha, la semilla y el commit del código. El experimento 2 guarda además `exp2_opcionN_convergencia.csv` (promedio acumulado cada 100 partidas) para graficar.
 
 Con la misma semilla y la misma versión del código se obtienen exactamente los mismos números.
+
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| `informe/INFORME.md` y `informe/INFORME.pdf` | Informe del proyecto. |
+| `informe/decisiones_de_reglas.md` | Interpretaciones de reglas y puntuación del agente voraz. |
+| `informe/REVISION_RUBRICA.md` | Revisión de cada requisito del enunciado con su evidencia. |
+| `informe/GUIA_SUSTENTACION.md` | Partida de demostración, mapa del código y preguntas probables. |
+| `PLAN_DE_DESARROLLO.md` | Plan por fases (tablero Kanban). |
+
+Para volver a generar el PDF del informe (opcional; requiere Edge o Chrome):
+
+```
+python -m pip install markdown
+python herramientas/exportar_pdf.py
+```
 
 ## Pruebas
 
