@@ -13,6 +13,6 @@ Primera acción de Pícaro (nodo MIN: le conviene el menor valor):
 
 - Le conviene: **Caminar a la sala 2, Correr a la sala 4** (empatadas; por el orden de la tabla se escoge la primera).
 - Ventaja: **Guardián (PNJ)**.
-- Nodos recorridos: 37617 (MAX 3659, MIN 631, AZAR 16940, terminales 16387); tiempo 0.70 s.
+- Nodos recorridos: 37617 (MAX 3659, MIN 631, AZAR 16940, terminales 16387); tiempo 0.71 s.
 
-_Generado el 2026-11-30T17:58:20 con la versión de código 08cdb36+cambios (Python 3.14.6). Parámetros: opcion = 3, usar_cache = False._
+_Generado el 2026-11-30T18:02:51 con la versión de código a23bda6+cambios (Python 3.14.6). Parámetros: opcion = 3, usar_cache = False._

@@ -32,4 +32,4 @@ Minimax contra minimax (la persona escoge la acción de menor valor).
 
 La serie completa (cada 100 partidas) está en `exp2_opcion1_convergencia.csv`.
 
-_Generado el 2026-11-30T17:58:46 con la versión de código 08cdb36+cambios (Python 3.14.6). Parámetros: opcion = 1, partidas = 10000, semilla = 2026._
+_Generado el 2026-11-30T18:03:15 con la versión de código a23bda6+cambios (Python 3.14.6). Parámetros: opcion = 1, partidas = 10000, semilla = 2026._

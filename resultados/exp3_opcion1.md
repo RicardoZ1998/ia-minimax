@@ -19,4 +19,4 @@
 | Voraz | 65.4 % | 53.0 % |
 | Azar | 41.0 % | 30.8 % |
 
-_Generado el 2026-11-30T17:59:11 con la versión de código 08cdb36+cambios (Python 3.14.6). Parámetros: opcion = 1, partidas = 1000, semilla = 2026._
+_Generado el 2026-11-30T18:03:38 con la versión de código a23bda6+cambios (Python 3.14.6). Parámetros: opcion = 1, partidas = 1000, semilla = 2026._

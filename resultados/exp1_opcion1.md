@@ -13,6 +13,6 @@ Primera acción de Paladín (nodo MIN: le conviene el menor valor):
 
 - Le conviene: **Golpe sagrado**.
 - Ventaja: **Nigromante (PNJ)**.
-- Nodos recorridos: 634631 (MAX 48332, MIN 6068, AZAR 186659, terminales 393572); tiempo 11.82 s.
+- Nodos recorridos: 634631 (MAX 48332, MIN 6068, AZAR 186659, terminales 393572); tiempo 13.18 s.
 
-_Generado el 2026-11-30T17:58:19 con la versión de código 08cdb36+cambios (Python 3.14.6). Parámetros: opcion = 1, usar_cache = False._
+_Generado el 2026-11-30T18:02:50 con la versión de código a23bda6 (Python 3.14.6). Parámetros: opcion = 1, usar_cache = False._

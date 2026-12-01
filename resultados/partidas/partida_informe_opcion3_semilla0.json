@@ -1,0 +1,174 @@
+{
+  "opcion": "3",
+  "juego": "La guarida del dragón",
+  "semilla": 0,
+  "usar_cache": false,
+  "turnos": [
+    {
+      "turno": 1,
+      "jugador": "Pícaro",
+      "estado": {
+        "turno": 1,
+        "sala_picaro": 1,
+        "sala_guardian": 3,
+        "ruido": 0,
+        "tesoros_recogidos": [],
+        "escondido": false,
+        "capturado": false
+      },
+      "accion": "Caminar a la sala 2",
+      "tirada": "d6=4"
+    },
+    {
+      "turno": 2,
+      "jugador": "Guardián",
+      "estado": {
+        "turno": 2,
+        "sala_picaro": 2,
+        "sala_guardian": 3,
+        "ruido": 0,
+        "tesoros_recogidos": [
+          2
+        ],
+        "escondido": false,
+        "capturado": false
+      },
+      "valores": {
+        "Patrullar a la sala 1": "-1",
+        "Patrullar a la sala 4": "0",
+        "Esperar": "-2/3"
+      },
+      "valor": "0",
+      "hubo_empate": false,
+      "nodos": {
+        "total": 5840,
+        "max": 588,
+        "min": 87,
+        "azar": 2635,
+        "terminal": 2530
+      },
+      "segundos": 0.09682969999266788,
+      "accion": "Patrullar a la sala 4",
+      "tirada": "sin dado"
+    },
+    {
+      "turno": 3,
+      "jugador": "Pícaro",
+      "estado": {
+        "turno": 3,
+        "sala_picaro": 2,
+        "sala_guardian": 4,
+        "ruido": 0,
+        "tesoros_recogidos": [
+          2
+        ],
+        "escondido": false,
+        "capturado": false
+      },
+      "accion": "Correr a la sala 5",
+      "tirada": "sin dado"
+    },
+    {
+      "turno": 4,
+      "jugador": "Guardián",
+      "estado": {
+        "turno": 4,
+        "sala_picaro": 5,
+        "sala_guardian": 4,
+        "ruido": 1,
+        "tesoros_recogidos": [
+          2,
+          5
+        ],
+        "escondido": false,
+        "capturado": false
+      },
+      "valores": {
+        "Patrullar a la sala 2": "-1",
+        "Patrullar a la sala 3": "-1",
+        "Patrullar a la sala 5": "-1",
+        "Lanzar red": "1/6",
+        "Esperar": "-2/3"
+      },
+      "valor": "1/6",
+      "hubo_empate": false,
+      "nodos": {
+        "total": 274,
+        "max": 26,
+        "min": 5,
+        "azar": 124,
+        "terminal": 119
+      },
+      "segundos": 0.0038552999903913587,
+      "accion": "Lanzar red",
+      "tirada": "d6=3"
+    },
+    {
+      "turno": 5,
+      "jugador": "Pícaro",
+      "estado": {
+        "turno": 5,
+        "sala_picaro": 5,
+        "sala_guardian": 4,
+        "ruido": 1,
+        "tesoros_recogidos": [
+          2,
+          5
+        ],
+        "escondido": false,
+        "capturado": false
+      },
+      "accion": "Esconderse",
+      "tirada": "sin dado"
+    },
+    {
+      "turno": 6,
+      "jugador": "Guardián",
+      "estado": {
+        "turno": 6,
+        "sala_picaro": 5,
+        "sala_guardian": 4,
+        "ruido": 1,
+        "tesoros_recogidos": [
+          2,
+          5
+        ],
+        "escondido": true,
+        "capturado": false
+      },
+      "valores": {
+        "Patrullar a la sala 2": "-1",
+        "Patrullar a la sala 3": "-1",
+        "Patrullar a la sala 5": "-1",
+        "Lanzar red": "-2/3",
+        "Esperar": "-1"
+      },
+      "valor": "-2/3",
+      "hubo_empate": false,
+      "nodos": {
+        "total": 12,
+        "max": 1,
+        "min": 0,
+        "azar": 5,
+        "terminal": 6
+      },
+      "segundos": 0.0002159999858122319,
+      "accion": "Lanzar red",
+      "tirada": "d6=4"
+    }
+  ],
+  "estado_final": {
+    "turno": 7,
+    "sala_picaro": 5,
+    "sala_guardian": 4,
+    "ruido": 1,
+    "tesoros_recogidos": [
+      2,
+      5
+    ],
+    "escondido": true,
+    "capturado": false
+  },
+  "utilidad": -1,
+  "resultado": "Gana el pícaro: escapó con 3 puntos de tesoro."
+}

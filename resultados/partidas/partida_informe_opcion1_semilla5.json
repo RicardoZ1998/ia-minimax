@@ -1,0 +1,156 @@
+{
+  "opcion": "1",
+  "juego": "La cripta del nigromante",
+  "semilla": 5,
+  "usar_cache": false,
+  "turnos": [
+    {
+      "turno": 1,
+      "jugador": "Paladín",
+      "estado": {
+        "turno": 1,
+        "pv_paladin": 12,
+        "pv_nigromante": 11,
+        "escudo_paladin": false,
+        "escudo_nigromante": false,
+        "pocion_usada": false,
+        "drenar_usado": false
+      },
+      "accion": "Poción",
+      "tirada": "d4=3"
+    },
+    {
+      "turno": 2,
+      "jugador": "Nigromante",
+      "estado": {
+        "turno": 2,
+        "pv_paladin": 12,
+        "pv_nigromante": 11,
+        "escudo_paladin": false,
+        "escudo_nigromante": false,
+        "pocion_usada": true,
+        "drenar_usado": false
+      },
+      "valores": {
+        "Rayo": "67/128",
+        "Maldición": "57/128",
+        "Escudo": "1/4",
+        "Drenar vida": "15/64"
+      },
+      "valor": "67/128",
+      "hubo_empate": false,
+      "nodos": {
+        "total": 58485,
+        "max": 4495,
+        "min": 680,
+        "azar": 17374,
+        "terminal": 35936
+      },
+      "segundos": 0.9754771000007167,
+      "accion": "Rayo",
+      "tirada": "d4=3"
+    },
+    {
+      "turno": 3,
+      "jugador": "Paladín",
+      "estado": {
+        "turno": 3,
+        "pv_paladin": 9,
+        "pv_nigromante": 11,
+        "escudo_paladin": false,
+        "escudo_nigromante": false,
+        "pocion_usada": true,
+        "drenar_usado": false
+      },
+      "accion": "Golpe sagrado",
+      "tirada": "d6=6"
+    },
+    {
+      "turno": 4,
+      "jugador": "Nigromante",
+      "estado": {
+        "turno": 4,
+        "pv_paladin": 9,
+        "pv_nigromante": 5,
+        "escudo_paladin": false,
+        "escudo_nigromante": false,
+        "pocion_usada": true,
+        "drenar_usado": false
+      },
+      "valores": {
+        "Rayo": "-5/32",
+        "Maldición": "-1/2",
+        "Escudo": "-1",
+        "Drenar vida": "1/4"
+      },
+      "valor": "1/4",
+      "hubo_empate": false,
+      "nodos": {
+        "total": 959,
+        "max": 69,
+        "min": 11,
+        "azar": 280,
+        "terminal": 599
+      },
+      "segundos": 0.017082000005757436,
+      "accion": "Drenar vida",
+      "tirada": "d4=1"
+    },
+    {
+      "turno": 5,
+      "jugador": "Paladín",
+      "estado": {
+        "turno": 5,
+        "pv_paladin": 8,
+        "pv_nigromante": 6,
+        "escudo_paladin": false,
+        "escudo_nigromante": false,
+        "pocion_usada": true,
+        "drenar_usado": true
+      },
+      "accion": "Escudo",
+      "tirada": "sin dado"
+    },
+    {
+      "turno": 6,
+      "jugador": "Nigromante",
+      "estado": {
+        "turno": 6,
+        "pv_paladin": 8,
+        "pv_nigromante": 6,
+        "escudo_paladin": true,
+        "escudo_nigromante": false,
+        "pocion_usada": true,
+        "drenar_usado": true
+      },
+      "valores": {
+        "Rayo": "-1",
+        "Maldición": "0",
+        "Escudo": "-1"
+      },
+      "valor": "0",
+      "hubo_empate": false,
+      "nodos": {
+        "total": 9,
+        "max": 1,
+        "min": 0,
+        "azar": 3,
+        "terminal": 5
+      },
+      "segundos": 0.0002488000027369708,
+      "accion": "Maldición",
+      "tirada": "d6=2"
+    }
+  ],
+  "estado_final": {
+    "turno": 7,
+    "pv_paladin": 8,
+    "pv_nigromante": 6,
+    "escudo_paladin": true,
+    "escudo_nigromante": false,
+    "pocion_usada": true,
+    "drenar_usado": true
+  },
+  "utilidad": -1,
+  "resultado": "Gana el paladín por tener más PV al final (8 PV contra 6 PV)."
+}

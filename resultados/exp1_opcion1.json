@@ -1,7 +1,7 @@
 {
   "metadatos": {
-    "fecha": "2026-11-30T17:58:19",
-    "version_codigo": "08cdb36+cambios",
+    "fecha": "2026-11-30T18:02:50",
+    "version_codigo": "a23bda6",
     "python": "3.14.6",
     "parametros": {
       "opcion": "1",
@@ -46,5 +46,5 @@
     "azar": 186659,
     "terminal": 393572
   },
-  "segundos": 11.815192600013688
+  "segundos": 13.18337449998944
 }
