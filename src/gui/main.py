@@ -101,6 +101,7 @@ class AplicacionGUI:
             width=30,
         )
         self.combo_opcion.current(0)
+        self.combo_opcion.bind("<<ComboboxSelected>>", lambda _e: self.nueva_partida())
         self.combo_opcion.pack(side=tk.LEFT, padx=(0, 15))
 
         ttk.Label(barra, text="Semilla (opcional):").pack(side=tk.LEFT, padx=(0, 5))
@@ -112,7 +113,8 @@ class AplicacionGUI:
             side=tk.LEFT, padx=(0, 15)
         )
 
-        ttk.Button(barra, text="Nueva Partida", command=self.nueva_partida).pack(side=tk.LEFT, padx=5)
+        self.btn_nueva = ttk.Button(barra, text="Nueva Partida", command=self.nueva_partida)
+        self.btn_nueva.pack(side=tk.LEFT, padx=5)
         ttk.Button(barra, text="Cómo jugar", command=self.mostrar_ayuda).pack(side=tk.RIGHT, padx=5)
 
         ttk.Separator(self.root, orient=tk.HORIZONTAL).pack(fill=tk.X)
@@ -131,7 +133,15 @@ class AplicacionGUI:
         self.lbl_turno.pack(anchor=tk.W, pady=(0, 4))
 
         self.lbl_info_semilla = ttk.Label(izq, text="", foreground="#555555")
-        self.lbl_info_semilla.pack(anchor=tk.W, pady=(0, 8))
+        self.lbl_info_semilla.pack(anchor=tk.W, pady=(0, 4))
+
+        self.lbl_ultimo_evento = ttk.Label(
+            izq,
+            text="Inicia la partida eligiendo una acción abajo.",
+            foreground="#0d47a1",
+            font=("Segoe UI", 9, "bold"),
+        )
+        self.lbl_ultimo_evento.pack(anchor=tk.W, pady=(0, 8))
 
         self.frame_tablero = ttk.LabelFrame(izq, text="Estado del Juego", padding=10)
         self.frame_tablero.pack(fill=tk.BOTH, expand=True, pady=(0, 10))
@@ -203,6 +213,7 @@ class AplicacionGUI:
         self.lbl_info_semilla.config(
             text=f"Semilla actual: {self.dado.semilla}  |  Caché: {'Sí' if self.var_cache.get() else 'No'}"
         )
+        self.lbl_ultimo_evento.config(text="Tu turno: elige una acción abajo para comenzar.")
         self._actualizar_vista()
 
     def _actualizar_vista(self) -> None:
@@ -328,7 +339,7 @@ class AplicacionGUI:
                 canvas.create_line(x1, y1, x2, y2, width=2, fill="#888888")
 
         # Nodos (Salas)
-        r = 34
+        r = 36
         for sala, (x, y) in posiciones.items():
             tesoro_sala = TESOROS[sala]
             recogido = sala in e.tesoros_recogidos
@@ -336,28 +347,66 @@ class AplicacionGUI:
             if recogido and tesoro_sala > 0:
                 color_fondo = "#eeeeee"
 
-            canvas.create_oval(x - r, y - r, x + r, y + r, fill=color_fondo, outline="#444444", width=2)
-            canvas.create_text(x, y - 12, text=f"Sala {sala}", font=("Segoe UI", 9, "bold"))
+            borde = "#444444"
+            grosor = 2
+            if e.sala_picaro == sala and e.sala_guardian == sala:
+                borde = "#6a1b9a"
+                grosor = 3
+            elif e.sala_picaro == sala:
+                borde = "#1565c0"
+                grosor = 3
+            elif e.sala_guardian == sala:
+                borde = "#c62828"
+                grosor = 3
+
+            canvas.create_oval(x - r, y - r, x + r, y + r, fill=color_fondo, outline=borde, width=grosor)
+            canvas.create_text(x, y - 14, text=f"Sala {sala}", font=("Segoe UI", 9, "bold"))
 
             if tesoro_sala > 0:
                 txt_t = "Vacía" if recogido else f"Tesoro: {tesoro_sala}"
-                canvas.create_text(x, y + 2, text=txt_t, font=("Segoe UI", 8), fill="#555555")
+                canvas.create_text(x, y, text=txt_t, font=("Segoe UI", 8), fill="#555555")
             else:
-                canvas.create_text(x, y + 2, text="Entrada", font=("Segoe UI", 8), fill="#555555")
+                canvas.create_text(x, y, text="Entrada", font=("Segoe UI", 8), fill="#555555")
 
-            fichas = []
-            if e.sala_picaro == sala:
-                fichas.append("Pícaro*" if getattr(e, "escondido", False) else "Pícaro")
-            if e.sala_guardian == sala:
-                fichas.append("Guardián")
-            if fichas:
-                canvas.create_text(
-                    x, y + 18, text=" & ".join(fichas), font=("Segoe UI", 8, "bold"), fill="#0d47a1"
-                )
+            if e.sala_picaro == sala and e.sala_guardian == sala:
+                txt_p = "Pícaro*" if getattr(e, "escondido", False) else "Pícaro"
+                canvas.create_text(x, y + 16, text=f"{txt_p} | Guardián", font=("Segoe UI", 7, "bold"), fill="#6a1b9a")
+            elif e.sala_picaro == sala:
+                txt_p = "Pícaro*" if getattr(e, "escondido", False) else "Pícaro"
+                canvas.create_text(x, y + 16, text=txt_p, font=("Segoe UI", 8, "bold"), fill="#1565c0")
+            elif e.sala_guardian == sala:
+                canvas.create_text(x, y + 16, text="Guardián", font=("Segoe UI", 8, "bold"), fill="#c62828")
+
+        canvas.create_text(
+            10,
+            236,
+            anchor=tk.W,
+            text="Leyenda: Azul = Pícaro (Tú)   |   Rojo = Guardián (PNJ)   |   * = Escondido",
+            font=("Segoe UI", 8),
+            fill="#555555",
+        )
 
     def _limpiar_acciones(self) -> None:
         for widget in self.frame_acciones.winfo_children():
             widget.destroy()
+
+    def _etiqueta_accion(self, accion: Hashable) -> str:
+        assert self.juego is not None
+        desc = self.juego.describir_accion(accion)
+        pistas = {
+            "Espada": "d4 daño (siempre acierta)",
+            "Golpe sagrado": "d6: 4+ hace 6 daño",
+            "Escudo": "-3 al próximo daño",
+            "Poción": "recupera d4+2 PV (1 uso)",
+            "Esconderse": "dificulta captura",
+        }
+        if desc in pistas:
+            return f"{desc}\n({pistas[desc]})"
+        if desc.startswith("Caminar"):
+            return f"{desc}\n(d6: 1-2 sube ruido)"
+        if desc.startswith("Correr"):
+            return f"{desc}\n(+1 ruido)"
+        return desc
 
     def _mostrar_acciones_persona(self) -> None:
         assert self.juego is not None
@@ -366,7 +415,7 @@ class AplicacionGUI:
         for idx, accion in enumerate(acciones):
             btn = ttk.Button(
                 self.frame_acciones,
-                text=self.juego.describir_accion(accion),
+                text=self._etiqueta_accion(accion),
                 command=lambda a=accion: self._jugar_accion_persona(a),
             )
             btn.grid(row=idx // 2, column=idx % 2, sticky="ew", padx=4, pady=4)
@@ -390,12 +439,17 @@ class AplicacionGUI:
             }
         )
         self._agregar_log(f"Turno {self.numero_turno} ({quien}): {desc} | Dado: {resultado.tirada}\n")
+        self.lbl_ultimo_evento.config(
+            text=f"Último turno: {quien} usó {desc} (Dado: {resultado.tirada})"
+        )
         self.estado = resultado.estado
         self._actualizar_vista()
 
     def _ejecutar_turno_pnj(self) -> None:
         assert self.juego is not None and self.agente is not None
         self.pensando_pnj = True
+        self.btn_nueva.config(state=tk.DISABLED)
+        self.combo_opcion.config(state=tk.DISABLED)
         juego = self.juego
         estado = self.estado
         agente = self.agente
@@ -409,6 +463,8 @@ class AplicacionGUI:
 
     def _completar_turno_pnj(self, accion: Hashable, decision: Any) -> None:
         self.pensando_pnj = False
+        self.btn_nueva.config(state=tk.NORMAL)
+        self.combo_opcion.config(state="readonly")
         assert self.juego is not None and self.dado is not None
         self.numero_turno += 1
         quien = self.juego.nombre_pnj
@@ -454,6 +510,9 @@ class AplicacionGUI:
             }
         )
         self._agregar_log(f"Turno {self.numero_turno} ({quien}): {desc} | Dado: {resultado.tirada}\n")
+        self.lbl_ultimo_evento.config(
+            text=f"Último turno: {quien} usó {desc} (Dado: {resultado.tirada})"
+        )
         self.estado = resultado.estado
         self._actualizar_vista()
 
