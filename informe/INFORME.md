@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| Integrantes | _Nombre 1_ · _Nombre 2_ · _Nombre 3_ |
+| Integrantes | Juan Eduardo Calderon Jaramillo, Jesus David Lopez Diaz, Ricardo Zuluaga Pulgarin
 | Fecha de entrega | 12 de diciembre de 2026 |
 | Lenguaje | Python 3.10 o superior (probado con 3.14), solo librería estándar |
 | Opciones implementadas | Opción 1: La cripta del nigromante · Opción 3: La guarida del dragón |
